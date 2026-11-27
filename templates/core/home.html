@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load socialaccount %}
+
+{% block title %}ContribTrack — your open-source story{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="status-dot"></span> Your open-source journey, in one place</p>
+      <h1>Make your contributions <span class="accent-text">count.</span></h1>
+      <p class="hero-description">
+        A personal dashboard for the repositories, reviews, and ideas that shape
+        your open-source story — including your GSoC journey.
+      </p>
+      {% if user.is_authenticated %}
+        <a class="button button-primary" href="{% url 'accounts:dashboard' %}">
+          Go to your dashboard <span aria-hidden="true">→</span>
+        </a>
+      {% else %}
+        <a class="button button-primary" href="{% provider_login_url 'github' %}">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="github-icon">
+            <path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1.75 2.2 4.26 1.56.1-.73.39-1.23.7-1.52-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.16-3-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.1-1.43 3.05-1.15 3.05-1.15.61 1.55.23 2.69.11 2.98.72.78 1.16 1.78 1.16 3 0 4.29-2.61 5.24-5.1 5.51.4.35.75 1.03.75 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/>
+          </svg>
+          Continue with GitHub
+        </a>
+        <p class="privacy-note">Public contributions only. No repository write access.</p>
+      {% endif %}
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="orbit orbit-one"></div>
+      <div class="orbit orbit-two"></div>
+      <div class="orbit-core"><span class="core-star">✳</span></div>
+      <span class="orbit-label label-pr">pull requests</span>
+      <span class="orbit-label label-review">code reviews</span>
+      <span class="orbit-label label-commit"><i></i> activity timeline</span>
+    </div>
+  </section>
+
+  <section class="feature-section" id="features" aria-labelledby="features-title">
+    <div class="section-heading">
+      <p class="eyebrow">One home for your impact</p>
+      <h2 id="features-title">From first issue to final review.</h2>
+    </div>
+    <div class="feature-grid">
+      <article class="feature-card">
+        <span class="feature-number">01</span>
+        <h3>Your work, clearly told</h3>
+        <p>Bring repositories and contribution activity into a profile you can share.</p>
+      </article>
+      <article class="feature-card">
+        <span class="feature-number">02</span>
+        <h3>Progress you can follow</h3>
+        <p>See how your contributions grow across projects and over time.</p>
+      </article>
+      <article class="feature-card">
+        <span class="feature-number">03</span>
+        <h3>GSoC, on your terms</h3>
+        <p>Keep organization research, proposal steps, and project notes together.</p>
+      </article>
+    </div>
+  </section>
+{% endblock %}

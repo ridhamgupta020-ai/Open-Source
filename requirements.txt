@@ -7,6 +7,7 @@ requests>=2.32,<3
 httpx>=0.28,<1
 psycopg[binary]>=3.2,<4
 whitenoise>=6.9,<7
+gunicorn>=23,<24
 pytest>=8.3,<9
 pytest-django>=4.11,<5
 ruff>=0.12,<1

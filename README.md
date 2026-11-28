@@ -155,6 +155,19 @@ point to the production Neon database.
    during build, so `DJANGO_SECRET_KEY` and `DATABASE_URL` must exist before
    the build starts.
 
+### Render
+
+The repository includes `render.yaml` for a Python web service. It installs
+`requirements.txt` and starts Django with `gunicorn contribtrack.wsgi:application`.
+For an existing Render service that is currently running `npm run start`, open
+**Settings → Build & Deploy** and set **Runtime** to **Python 3** and **Start
+Command** to `gunicorn contribtrack.wsgi:application`, then save and redeploy.
+Set `DJANGO_DEBUG=false`, `DJANGO_SECRET_KEY`, `DATABASE_URL`, and
+`DJANGO_ALLOWED_HOSTS` in that service's environment. The allowed-hosts value
+must include the exact `*.onrender.com` hostname assigned to the service (without
+the scheme or wildcard). Configure the same variables before deploying a
+Blueprint from `render.yaml`.
+
 **GitHub**
 
 1. In **Settings → Developer settings → OAuth Apps**, set the production

@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: contribtrack
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn contribtrack.wsgi:application
+    healthCheckPath: /
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DJANGO_SECRET_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: DJANGO_ALLOWED_HOSTS
+        sync: false

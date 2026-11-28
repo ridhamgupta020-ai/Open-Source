@@ -12,6 +12,7 @@ dependencies = [
     "httpx>=0.28,<1",
     "psycopg[binary]>=3.2,<4",
     "whitenoise>=6.9,<7",
+    "gunicorn>=23,<24",
 ]
 
 [tool.ruff]

@@ -36,9 +36,10 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
       - name: Sync GitHub contributions
-        run: python manage.py sync_github --max-batches 100
+        run: python manage.py sync_github --max-batches 20
         env:
           DJANGO_DEBUG: "false"
           DJANGO_SECRET_KEY: ${{ secrets.DJANGO_SECRET_KEY }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DJANGO_ALLOWED_HOSTS: localhost
           GITHUB_TOKEN_ENCRYPTION_KEY: ${{ secrets.GITHUB_TOKEN_ENCRYPTION_KEY }}

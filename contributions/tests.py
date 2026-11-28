@@ -1,10 +1,14 @@
 import json
+import os
 from datetime import datetime, timedelta, timezone
+from unittest.mock import patch
 
 import httpx
 from django.contrib.auth import get_user_model
+from django.core.exceptions import ImproperlyConfigured
 from django.test import SimpleTestCase, TestCase
 
+from contribtrack.settings import _vercel_hostname
 from contributions.github_api import (
     GitHubAPIError,
     GitHubClient,
@@ -20,6 +24,25 @@ from contributions.models import (
     UserRepository,
 )
 from contributions.sync_service import run_one_batch, start_or_resume_run
+
+
+class VercelHostSettingsTests(SimpleTestCase):
+    def test_vercel_host_is_added_from_host_only_system_value(self):
+        with patch.dict(
+            os.environ,
+            {"VERCEL_URL": "contribtrack-git-main.vercel.app"},
+        ):
+            host = _vercel_hostname("VERCEL_URL")
+
+        self.assertEqual(host, "contribtrack-git-main.vercel.app")
+
+    def test_invalid_vercel_host_is_rejected(self):
+        with patch.dict(os.environ, {"VERCEL_URL": "*.vercel.app"}):
+            with self.assertRaisesMessage(
+                ImproperlyConfigured,
+                "without a scheme, port, or wildcard",
+            ):
+                _vercel_hostname("VERCEL_URL")
 
 
 class GitHubClientTests(SimpleTestCase):

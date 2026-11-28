@@ -14,7 +14,7 @@ class Command(BaseCommand):
         parser.add_argument(
             "--max-batches",
             type=int,
-            default=100,
+            default=20,
             help="Maximum API batches to process for each user in this invocation.",
         )
 

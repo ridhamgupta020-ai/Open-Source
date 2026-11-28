@@ -50,6 +50,22 @@ secrets. `DATABASE_URL` can be a Neon PostgreSQL connection string. Run
 `python manage.py collectstatic --noinput` and `python manage.py migrate` during
 deployment.
 
+### Vercel
+
+The repository root contains `manage.py` and the Python dependency manifests.
+Set the Vercel project's Root Directory to the repository root and redeploy
+after changes to `pyproject.toml` or `requirements.txt`. Runtime dependencies
+are declared in both manifests so Vercel's Python framework detection and
+Render/GitHub Actions installs can resolve Django.
+
+Configure these Vercel environment variables for each deployment environment:
+`DJANGO_DEBUG=false`, `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS` (include the
+Vercel hostname), `DATABASE_URL`, `GITHUB_CLIENT_ID`,
+`GITHUB_CLIENT_SECRET`, and `GITHUB_TOKEN_ENCRYPTION_KEY`. Set the GitHub OAuth
+app's callback URL to
+`https://<your-vercel-domain>/accounts/github/login/callback/`; the localhost
+callback is only for local development.
+
 ## Development
 
 ```sh

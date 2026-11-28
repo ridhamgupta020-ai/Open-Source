@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     "allauth.socialaccount",
     "allauth.socialaccount.providers.github",
     "accounts.apps.AccountsConfig",
+    "contributions.apps.ContributionsConfig",
     "core.apps.CoreConfig",
 ]
 
@@ -96,6 +97,7 @@ LOGOUT_REDIRECT_URL = "home"
 SOCIALACCOUNT_ONLY = True
 ACCOUNT_EMAIL_VERIFICATION = "none"
 SOCIALACCOUNT_STORE_TOKENS = False
+SOCIALACCOUNT_ADAPTER = "accounts.adapters.EncryptedTokenSocialAccountAdapter"
 SOCIALACCOUNT_PROVIDERS = {
     "github": {
         "APP": {
@@ -115,6 +117,7 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
+STATICFILES_DIRS = [BASE_DIR / "static"]
 staticfiles_backend = (
     "django.contrib.staticfiles.storage.StaticFilesStorage"
     if DEBUG

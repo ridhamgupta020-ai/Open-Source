@@ -58,3 +58,29 @@ ruff check .
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines.
+
+## GitHub contribution sync
+
+The dashboard's **Sync GitHub activity** action processes one API page per
+request and automatically polls for the next batch. Progress and cursors are
+stored in the database, so a sync can resume after a rate limit or deployment.
+The sync reads public contribution history only; it does not request private
+repository scopes. Initial syncs query `contributionsCollection` one calendar
+year at a time, then fetch the corresponding public commit and review details.
+
+For a manual or scheduled sync, run:
+
+```sh
+python manage.py sync_github --max-batches 100
+```
+
+The included `.github/workflows/daily-github-sync.yml` runs daily and can also
+be started with **Run workflow**. Add the following repository Actions secrets:
+
+- `DATABASE_URL`: the production PostgreSQL connection string.
+- `DJANGO_SECRET_KEY`: the same Django secret key used by the deployment.
+- `GITHUB_TOKEN_ENCRYPTION_KEY`: the same Fernet key used to encrypt stored
+  OAuth tokens. Changing this key makes existing tokens unreadable.
+
+The OAuth app's client secret is not needed by the scheduled sync; the command
+decrypts each user's server-side token only when making GitHub API requests.

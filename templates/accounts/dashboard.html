@@ -7,14 +7,8 @@
     <p class="eyebrow"><span class="status-dot"></span> Your workspace</p>
     <h1>Welcome{% if user.first_name %}, {{ user.first_name }}{% else %}, {{ user.username }}{% endif %}.</h1>
     <p class="hero-description">
-      Your GitHub account is connected. Your public contribution activity will appear here after the first sync.
+      Your public GitHub contribution activity will appear here after the first sync.
     </p>
-    <div class="empty-state" role="status">
-      <span class="empty-icon" aria-hidden="true">↗</span>
-      <div>
-        <h2>Your workspace is ready</h2>
-        <p>Your contribution history will appear here after its first sync.</p>
-      </div>
-    </div>
+    {% include "contributions/partials/sync_status.html" with run=sync_run state=sync_state %}
   </section>
 {% endblock %}

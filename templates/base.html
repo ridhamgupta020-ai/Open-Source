@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#10141d">
     <title>{% block title %}ContribTrack{% endblock %}</title>
+    <link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">
     <link rel="stylesheet" href="{% static 'css/site.css' %}">
   </head>
   <body>
@@ -27,11 +28,19 @@
       </nav>
     </header>
     <main id="main-content">
+      {% if messages %}
+        <div class="flash-messages" aria-live="polite">
+          {% for message in messages %}
+            <p class="flash-message">{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
       {% block content %}{% endblock %}
     </main>
     <footer class="site-footer">
       <span>Built for the work behind the stars.</span>
       <span>Open source, by design.</span>
     </footer>
+    <script src="https://unpkg.com/htmx.org@2.0.4/dist/htmx.min.js" defer></script>
   </body>
 </html>

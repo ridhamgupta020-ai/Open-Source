@@ -206,6 +206,11 @@ h1 {
 
 .dashboard-welcome { min-height: 65vh; padding: 78px 6vw 90px; }
 .dashboard-welcome h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+.auth-panel { margin: 0 auto; max-width: 700px; min-height: 65vh; padding: 86px 6vw; }
+.auth-panel h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+.auth-panel .hero-description { margin-bottom: 26px; }
+.auth-cancel { color: var(--muted); display: inline-block; font-size: .85rem; margin: 19px 0 0 16px; }
+.auth-cancel:hover { color: var(--text); }
 .empty-state {
   align-items: flex-start;
   background: rgba(23, 29, 41, .83);
@@ -220,6 +225,42 @@ h1 {
 .empty-icon { color: var(--accent); font-size: 1.3rem; }
 .empty-state h2 { font-size: 1rem; margin: 2px 0 8px; }
 .empty-state p { color: var(--muted); font-size: .88rem; line-height: 1.6; margin: 0; }
+.sync-panel { margin-top: 40px; max-width: 750px; }
+.sync-panel .empty-state { margin-top: 0; }
+.sync-form { margin-top: 20px; }
+.sync-label, .sync-message { font-size: 1rem; font-weight: 650; margin: 0 0 8px; }
+.sync-detail { color: var(--muted); font-size: .86rem; line-height: 1.6; margin: 0; }
+.sync-error { color: #ff9a9a; }
+.sync-progress {
+  background: rgba(180, 198, 221, .13);
+  border-radius: 999px;
+  height: 6px;
+  margin: 19px 0 0;
+  overflow: hidden;
+}
+.sync-progress span {
+  animation: sync-progress 1.4s ease-in-out infinite;
+  background: var(--accent);
+  border-radius: inherit;
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  width: 35%;
+}
+.flash-messages { padding: 18px 6vw 0; }
+.flash-message {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--text);
+  margin: 0 auto;
+  max-width: 1280px;
+  padding: 13px 16px;
+}
+@keyframes sync-progress {
+  0% { transform: translateX(-105%); }
+  100% { transform: translateX(300%); }
+}
 
 .site-footer {
   border-top: 1px solid var(--line);
@@ -254,4 +295,5 @@ h1 {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+  .sync-progress span { animation: none; transform: scaleX(.35); }
 }

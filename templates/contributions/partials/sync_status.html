@@ -1,0 +1,75 @@
+<section
+  id="sync-status"
+  class="sync-panel"
+  aria-live="polite"
+  aria-atomic="true"
+>
+  {% if error_message %}
+    <p class="sync-message sync-error" role="alert">{{ error_message }}</p>
+    <form method="post" action="{% url 'contributions:sync_start' %}" class="sync-form">
+      {% csrf_token %}
+      <button class="button button-primary" type="submit">Try again</button>
+    </form>
+  {% elif run and run.status == "running" %}
+    <p class="sync-label">Syncing {{ run.get_current_feed_display|lower }}</p>
+    <p class="sync-detail">
+      {{ run.processed_count }} records processed. This runs in short, resumable batches.
+    </p>
+    <div
+      class="sync-progress"
+      role="progressbar"
+      aria-label="GitHub contribution sync"
+      aria-valuetext="Sync in progress"
+    ><span></span></div>
+    <form
+      method="post"
+      action="{% url 'contributions:sync_batch' %}"
+      hx-post="{% url 'contributions:sync_batch' %}"
+      hx-trigger="load delay:1200ms"
+      hx-target="#sync-status"
+      hx-swap="outerHTML"
+    >
+      {% csrf_token %}
+    </form>
+  {% elif run and run.status == "waiting" %}
+    <p class="sync-message">
+      GitHub rate limit reached. You can resume after
+      {% if run.retry_at %}{{ run.retry_at|date:"M j, Y, H:i T" }}{% else %}the rate limit resets{% endif %}.
+    </p>
+    {% if run.error_message %}
+      <p class="sync-detail">{{ run.error_message }}</p>
+    {% endif %}
+    <form method="post" action="{% url 'contributions:sync_start' %}" class="sync-form">
+      {% csrf_token %}
+      <button class="button button-primary" type="submit">Resume sync</button>
+    </form>
+  {% elif run and run.status == "failed" %}
+    <p class="sync-message sync-error" role="alert">Sync stopped: {{ run.error_message }}</p>
+    <form method="post" action="{% url 'contributions:sync_start' %}" class="sync-form">
+      {% csrf_token %}
+      <button class="button button-primary" type="submit">Retry sync</button>
+    </form>
+  {% elif run and run.status == "completed" %}
+    <p class="sync-message">Your public GitHub activity is up to date.</p>
+    <p class="sync-detail">
+      Last synced {{ state.last_synced_at|date:"M j, Y, H:i T" }} ·
+      {{ run.processed_count }} records processed.
+    </p>
+    <form method="post" action="{% url 'contributions:sync_start' %}" class="sync-form">
+      {% csrf_token %}
+      <button class="button button-primary" type="submit">Sync now</button>
+    </form>
+  {% else %}
+    <div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">↗</span>
+      <div>
+        <h2>Your workspace is ready</h2>
+        <p>Sync your public GitHub contribution history to get started.</p>
+      </div>
+    </div>
+    <form method="post" action="{% url 'contributions:sync_start' %}" class="sync-form">
+      {% csrf_token %}
+      <button class="button button-primary" type="submit">Sync GitHub activity</button>
+    </form>
+  {% endif %}
+</section>

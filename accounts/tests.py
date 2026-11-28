@@ -5,6 +5,7 @@ from django.contrib.auth import get_user_model
 from django.core.exceptions import ImproperlyConfigured
 from django.test import TestCase, override_settings
 
+from accounts.adapters import EncryptedTokenSocialAccountAdapter
 from accounts.models import GitHubCredential
 
 
@@ -14,6 +15,14 @@ class DashboardTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Continue with GitHub")
+
+    def test_github_confirmation_uses_contribtrack_layout(self):
+        response = self.client.get("/accounts/github/login/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Continue with GitHub")
+        self.assertContains(response, "ContribTrack")
+        self.assertContains(response, 'name="csrfmiddlewaretoken"')
 
     def test_dashboard_redirects_anonymous_users_to_login(self):
         response = self.client.get("/dashboard/")
@@ -80,3 +89,23 @@ class GitHubCredentialTests(TestCase):
                 request=None,
                 sociallogin=self.sociallogin,
             )
+
+    def test_first_social_signup_stores_token_encrypted(self):
+        user = get_user_model()(username="new-octo")
+        account = SocialAccount(provider="github", uid="new-12345")
+        sociallogin = SocialLogin(
+            user=user,
+            account=account,
+            token=SocialToken(account=account, token=self.token_value),
+        )
+
+        with override_settings(GITHUB_TOKEN_ENCRYPTION_KEY=self.encryption_key):
+            request = self.client.get("/").wsgi_request
+            EncryptedTokenSocialAccountAdapter().save_user(
+                request,
+                sociallogin,
+            )
+
+            credential = GitHubCredential.objects.get(account=sociallogin.account)
+            self.assertEqual(credential.get_access_token(), self.token_value)
+            self.assertFalse(SocialToken.objects.filter(account=account).exists())
